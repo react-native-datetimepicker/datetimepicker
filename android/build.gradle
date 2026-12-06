@@ -75,8 +75,12 @@ android {
             }
         }
     }
-    kotlinOptions {
-        jvmTarget = '17'
+    // kotlinOptions is added by the Kotlin Android plugin. AGP's built-in Kotlin
+    // does not provide it, so only configure it when the plugin is applied above.
+    if (shouldApplyKotlinPlugin()) {
+        kotlinOptions {
+            jvmTarget = '17'
+        }
     }
 }
 

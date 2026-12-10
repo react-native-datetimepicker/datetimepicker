@@ -4,6 +4,16 @@
 
 Please see the [releases page](https://github.com/react-native-community/datetimepicker/releases)
 
+## [9.3.1](https://github.com/react-native-datetimepicker/datetimepicker/compare/v9.3.0...v9.3.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* **android:** align timeZoneName native spec types ([#1074](https://github.com/react-native-datetimepicker/datetimepicker/issues/1074)) ([edf1bfd](https://github.com/react-native-datetimepicker/datetimepicker/commit/edf1bfd7b5b43dc660f0614f8b5278714e3c6f2f))
+* **android:** only configure kotlinOptions when the Kotlin Android plugin is applied ([#1080](https://github.com/react-native-datetimepicker/datetimepicker/issues/1080)) ([a174fdc](https://github.com/react-native-datetimepicker/datetimepicker/commit/a174fdcbd17842ffd333685b44b2d7ad03f287c2))
+* **android:** open material date picker on the value's day in the target timezone ([#1078](https://github.com/react-native-datetimepicker/datetimepicker/issues/1078)) ([608a94c](https://github.com/react-native-datetimepicker/datetimepicker/commit/608a94ca8f58fe9f218bec830d8839b142d6c063))
+* **ios:** avoid crash when changing timeZone with minimumDate or maximumDate set ([#1079](https://github.com/react-native-datetimepicker/datetimepicker/issues/1079)) ([26add37](https://github.com/react-native-datetimepicker/datetimepicker/commit/26add370c74be0fb3acf6d8572c6d61b16d36400)), closes [#1028](https://github.com/react-native-datetimepicker/datetimepicker/issues/1028)
+
 ## [9.3.0](https://github.com/react-native-datetimepicker/datetimepicker/compare/v9.2.2...v9.3.0) (2026-11-04)
 
 

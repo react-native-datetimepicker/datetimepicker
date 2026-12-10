@@ -1,41 +1,39 @@
 // @flow strict-local
-import type {ViewProps} from 'react-native/Libraries/Components/View/ViewPropTypes';
-import type {ColorValue} from 'react-native/Libraries/StyleSheet/StyleSheet';
-import type {HostComponent} from 'react-native';
-
-import type {
-  BubblingEventHandler,
-  Double,
-  Int32,
-  WithDefault,
-} from 'react-native/Libraries/Types/CodegenTypes';
-import codegenNativeComponent from 'react-native/Libraries/Utilities/codegenNativeComponent';
+import type {ViewProps, ColorValue, HostComponent} from 'react-native';
+import type {CodegenTypes} from 'react-native';
+import {codegenNativeComponent} from 'react-native';
 
 type DateTimePickerEvent = $ReadOnly<{|
-  timestamp: Double,
-  utcOffset: Int32,
+  timestamp: CodegenTypes.Double,
+  utcOffset: CodegenTypes.Int32,
 |}>;
 
 type NativeProps = $ReadOnly<{|
   ...ViewProps,
   accentColor?: ?ColorValue,
-  date?: ?Double,
-  displayIOS?: WithDefault<
+  date?: ?CodegenTypes.Double,
+  displayIOS?: CodegenTypes.WithDefault<
     'default' | 'spinner' | 'compact' | 'inline',
     'default',
   >,
   locale?: ?string,
-  maximumDate?: ?Double,
-  minimumDate?: ?Double,
-  minuteInterval?: ?Int32,
-  mode?: WithDefault<'date' | 'time' | 'datetime' | 'countdown', 'date'>,
-  onChange?: ?BubblingEventHandler<DateTimePickerEvent>,
-  onPickerDismiss?: ?BubblingEventHandler<null>,
+  maximumDate?: ?CodegenTypes.Double,
+  minimumDate?: ?CodegenTypes.Double,
+  minuteInterval?: ?CodegenTypes.Int32,
+  mode?: CodegenTypes.WithDefault<
+    'date' | 'time' | 'datetime' | 'countdown',
+    'date',
+  >,
+  onChange?: ?CodegenTypes.BubblingEventHandler<DateTimePickerEvent>,
+  onPickerDismiss?: ?CodegenTypes.BubblingEventHandler<null>,
   textColor?: ?ColorValue,
-  themeVariant?: WithDefault<'dark' | 'light' | 'unspecified', 'unspecified'>,
+  themeVariant?: CodegenTypes.WithDefault<
+    'dark' | 'light' | 'unspecified',
+    'unspecified',
+  >,
   timeZoneName?: ?string,
-  timeZoneOffsetInMinutes?: ?Double,
-  enabled?: WithDefault<boolean, true>,
+  timeZoneOffsetInMinutes?: ?CodegenTypes.Double,
+  enabled?: CodegenTypes.WithDefault<boolean, true>,
 |}>;
 
 export default (codegenNativeComponent<NativeProps>('RNDateTimePicker', {

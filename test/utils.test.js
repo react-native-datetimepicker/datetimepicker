@@ -19,6 +19,33 @@ describe('utils', () => {
   });
 
   describe('sharedPropsValidation', () => {
+    describe('invalid dates', () => {
+      it('throws when value is an Invalid Date', () => {
+        expect(() => {
+          sharedPropsValidation({value: new Date('not a date')});
+        }).toThrow('`value` prop must be a valid Date');
+      });
+
+      it('throws when minimumDate is an Invalid Date', () => {
+        expect(() => {
+          sharedPropsValidation({
+            value: new Date('2023-06-15'),
+            minimumDate: new Date('not a date'),
+            maximumDate: new Date('2023-12-31'),
+          });
+        }).toThrow('`minimumDate` prop must be a valid Date');
+      });
+
+      it('throws when maximumDate is an Invalid Date', () => {
+        expect(() => {
+          sharedPropsValidation({
+            value: new Date('2023-06-15'),
+            maximumDate: new Date('not a date'),
+          });
+        }).toThrow('`maximumDate` prop must be a valid Date');
+      });
+    });
+
     describe('minimumDate and maximumDate validation', () => {
       it('should not throw when dates are in correct order', () => {
         const value = new Date('2023-06-15');

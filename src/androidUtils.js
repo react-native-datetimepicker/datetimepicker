@@ -121,7 +121,7 @@ function validateAndroidProps(props: AndroidNativeProps) {
 
   if (props.design !== 'material') validateMaterial3PropsNotUsed(props);
 
-  const {mode, display} = props;
+  const {mode = ANDROID_MODE.date, display} = props;
   invariant(
     !(display === ANDROID_DISPLAY.calendar && mode === ANDROID_MODE.time) &&
       !(display === ANDROID_DISPLAY.clock && mode === ANDROID_MODE.date),

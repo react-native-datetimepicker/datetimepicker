@@ -54,6 +54,10 @@ describe('DateTimePicker', () => {
         {display: 'clock', mode: 'date', value: new Date()},
         'display: clock and mode: date cannot be used together.',
       ],
+      [
+        {display: 'clock', value: new Date()},
+        'display: clock and mode: date cannot be used together.',
+      ],
     ])('throws when invalid props %s are passed', (props, expected) => {
       expect(() => RNDateTimePickerAndroid(props)).toThrow(expected);
     });

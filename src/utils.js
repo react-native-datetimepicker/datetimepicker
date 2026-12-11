@@ -50,6 +50,18 @@ export function sharedPropsValidation({
     '`value` prop must be an instance of Date object',
   );
   invariant(
+    !Number.isNaN(value.getTime()),
+    '`value` prop must be a valid Date',
+  );
+  invariant(
+    minimumDate == null || !Number.isNaN(minimumDate.getTime()),
+    '`minimumDate` prop must be a valid Date',
+  );
+  invariant(
+    maximumDate == null || !Number.isNaN(maximumDate.getTime()),
+    '`maximumDate` prop must be a valid Date',
+  );
+  invariant(
     timeZoneName == null || timeZoneOffsetInMinutes == null,
     '`timeZoneName` and `timeZoneOffsetInMinutes` cannot be specified at the same time',
   );

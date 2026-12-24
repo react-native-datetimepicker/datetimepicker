@@ -106,7 +106,7 @@ class RNMaterialTimePicker(
   }
 
   private fun show() {
-    timePicker!!.show(fragmentManager, MaterialTimePickerModule.NAME)
+    Common.showDialog(timePicker!!, fragmentManager, MaterialTimePickerModule.NAME, promise)
   }
 
   private inner class Listeners : View.OnClickListener, DialogInterface.OnDismissListener {

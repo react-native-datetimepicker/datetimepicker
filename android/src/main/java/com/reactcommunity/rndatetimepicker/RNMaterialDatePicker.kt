@@ -178,7 +178,7 @@ class RNMaterialDatePicker(
   }
 
   private fun show() {
-    datePicker!!.show(fragmentManager, MaterialDatePickerModule.NAME)
+    Common.showDialog(datePicker!!, fragmentManager, MaterialDatePickerModule.NAME, promise)
   }
 
   private fun setButtons() {

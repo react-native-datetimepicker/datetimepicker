@@ -23,6 +23,7 @@ import androidx.fragment.app.FragmentManager;
 import com.facebook.react.bridge.Arguments;
 import com.facebook.react.bridge.Promise;
 import com.facebook.react.bridge.ReadableMap;
+import com.facebook.react.bridge.WritableMap;
 import com.facebook.react.util.RNLog;
 
 import java.util.Arrays;
@@ -39,6 +40,24 @@ public class Common {
   public static final String NEGATIVE = "negative";
   public static final String LABEL = "label";
   public static final String TEXT_COLOR = "textColor";
+
+  /**
+   * Shows the dialog, unless the activity's state is already saved (e.g. the app went to the
+   * background), because showing it then throws an IllegalStateException.
+   */
+  public static void showDialog(DialogFragment dialog, FragmentManager fragmentManager, String fragmentTag, Promise promise) {
+    if (!fragmentManager.isStateSaved()) {
+      dialog.show(fragmentManager, fragmentTag);
+      return;
+    }
+
+    // A picker that is already open stays open and reports its own result.
+    if (fragmentManager.findFragmentByTag(fragmentTag) == null) {
+      WritableMap result = Arguments.createMap();
+      result.putString("action", RNConstants.ACTION_DISMISSED);
+      promise.resolve(result);
+    }
+  }
 
   public static void dismissDialog(FragmentActivity activity, String fragmentTag, Promise promise) {
     if (activity == null) {

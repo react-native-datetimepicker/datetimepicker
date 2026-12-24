@@ -23,6 +23,7 @@ import com.facebook.react.module.annotations.ReactModule;
 
 import static com.reactcommunity.rndatetimepicker.Common.createDatePickerArguments;
 import static com.reactcommunity.rndatetimepicker.Common.dismissDialog;
+import static com.reactcommunity.rndatetimepicker.Common.showDialog;
 
 import java.util.Calendar;
 
@@ -160,7 +161,7 @@ public class DatePickerModule extends NativeModuleDatePickerSpec {
       fragment.setOnDismissListener(listener);
       fragment.setOnDateSetListener(listener);
       fragment.setOnNeutralButtonActionListener(listener);
-      fragment.show(fragmentManager, NAME);
+      showDialog(fragment, fragmentManager, NAME, promise);
     });
   }
 }

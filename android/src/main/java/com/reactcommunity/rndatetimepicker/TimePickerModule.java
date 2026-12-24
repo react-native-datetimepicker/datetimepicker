@@ -25,6 +25,7 @@ import androidx.fragment.app.FragmentManager;
 
 import static com.reactcommunity.rndatetimepicker.Common.createTimePickerArguments;
 import static com.reactcommunity.rndatetimepicker.Common.dismissDialog;
+import static com.reactcommunity.rndatetimepicker.Common.showDialog;
 
 import java.util.Calendar;
 
@@ -135,7 +136,7 @@ public class TimePickerModule extends NativeModuleTimePickerSpec {
       fragment.setOnDismissListener(listener);
       fragment.setOnTimeSetListener(listener);
       fragment.setOnNeutralButtonActionListener(listener);
-      fragment.show(fragmentManager, NAME);
+      showDialog(fragment, fragmentManager, NAME, promise);
     });
   }
 }

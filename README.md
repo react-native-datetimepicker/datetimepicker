@@ -195,7 +195,11 @@ export const App = () => {
 
 ### Component usage on iOS / Android / Windows
 
+On Android, hide the picker after a value is selected or the dialog is dismissed. Otherwise, updating the selected value can reopen the dialog.
+
 ```js
+import {Platform} from 'react-native';
+
 export const App = () => {
   const [date, setDate] = useState(new Date(1598051730000));
   const [mode, setMode] = useState('date');
@@ -225,7 +229,12 @@ export const App = () => {
           value={date}
           mode={mode}
           is24Hour={true}
-          onValueChange={(event, selectedDate) => setDate(selectedDate)}
+          onValueChange={(event, selectedDate) => {
+            if (Platform.OS === 'android') {
+              setShow(false);
+            }
+            setDate(selectedDate);
+          }}
           onDismiss={() => setShow(false)}
         />
       )}
